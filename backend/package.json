@@ -11,7 +11,9 @@
     "lint": "eslint src tests",
     "migrate": "node scripts/run-migrations.js",
     "seed": "node scripts/run-seeds.js",
-    "create-admin": "node scripts/create-admin.js"
+    "create-admin": "node scripts/create-admin.js",
+    "reset-2fa": "node scripts/reset-2fa.js",
+    "test:db": "vitest run --config vitest.db.config.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

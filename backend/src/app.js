@@ -5,6 +5,7 @@ import helmet from "helmet";
 import morgan from "morgan";
 
 import { env } from "./config/env.js";
+import { AppError } from "./shared/errors/app-error.js";
 import { apiRouter } from "./routes/index.js";
 import { apiLimiter } from "./shared/middleware/rate-limit.middleware.js";
 import { notFoundHandler } from "./shared/middleware/not-found.middleware.js";
@@ -36,7 +37,7 @@ export const createApp = () => {
         if (origin === env.FRONTEND_URL) {
           return callback(null, true);
         }
-        callback(new Error("Origen no permitido por CORS"));
+        callback(new AppError("Origen no permitido por CORS", 403));
       },
       credentials: true
     })

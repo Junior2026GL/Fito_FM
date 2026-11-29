@@ -1,16 +1,12 @@
 import { pool } from "../../infrastructure/database/connection.js";
 import { getPagination } from "../../shared/utils/pagination.js";
 
-export const logEvent = async ({
-  userId = null,
-  userName = null,
-  action,
-  entity,
-  entityId = null,
-  details = null,
-  ipAddress = null
-}) => {
-  await pool.execute(
+// `executor` permite registrar el evento dentro de una transacción
+export const logEvent = async (
+  { userId = null, userName = null, action, entity, entityId = null, details = null, ipAddress = null },
+  executor = pool
+) => {
+  await executor.execute(
     `INSERT INTO audit_logs (user_id, user_name, action, entity, entity_id, details, ip_address)
      VALUES (?, ?, ?, ?, ?, ?, ?)`,
     [

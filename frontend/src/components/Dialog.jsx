@@ -7,17 +7,28 @@ import { IconAlert, IconClose } from "./icons.jsx";
  * se cierra con Escape, la X o los botones. Si hay datos escritos, la X y Escape
  * piden confirmar antes de descartarlos.
  * Los hijos deben ser `.dlg-body` y `.dlg-footer` (dentro de un `<form className="dlg-form">` si aplica).
+ * `closeWarning` cambia esa confirmación: un objeto { title, text, cancelLabel, confirmLabel }
+ * la pide siempre con esos textos, y `false` cierra sin preguntar.
  */
-export const Dialog = ({ icon: Icon, title, subtitle, size, onClose, children }) => {
+const AVISO_DESCARTAR = {
+  title: "¿Descartar los cambios?",
+  text: "Lo que escribiste no se guardará.",
+  cancelLabel: "Seguir editando",
+  confirmLabel: "Descartar"
+};
+
+export const Dialog = ({ icon: Icon, title, subtitle, size, onClose, closeWarning, children }) => {
   const modalRef = useRef(null);
   const hayCambios = useRef(false);
   const [confirmando, setConfirmando] = useState(false);
   const [sacudiendo, setSacudiendo] = useState(false);
+  const aviso = closeWarning || AVISO_DESCARTAR;
 
   const pedirCierre = useCallback(() => {
-    if (hayCambios.current) setConfirmando(true);
+    const preguntar = closeWarning || (closeWarning !== false && hayCambios.current);
+    if (preguntar) setConfirmando(true);
     else onClose();
-  }, [onClose]);
+  }, [onClose, closeWarning]);
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -69,16 +80,16 @@ export const Dialog = ({ icon: Icon, title, subtitle, size, onClose, children })
         {children}
 
         {confirmando && (
-          <div className="dlg-confirm" role="alertdialog" aria-label="Descartar cambios">
+          <div className="dlg-confirm" role="alertdialog" aria-label={aviso.title}>
             <div className="dlg-confirm-box">
-              <h3 className="dlg-confirm-title">¿Descartar los cambios?</h3>
-              <p className="dlg-confirm-text">Lo que escribiste no se guardará.</p>
+              <h3 className="dlg-confirm-title">{aviso.title}</h3>
+              <p className="dlg-confirm-text">{aviso.text}</p>
               <div className="dlg-confirm-actions">
                 <button type="button" className="dlg-btn dlg-btn-secondary" onClick={() => setConfirmando(false)} autoFocus>
-                  Seguir editando
+                  {aviso.cancelLabel}
                 </button>
                 <button type="button" className="dlg-btn dlg-btn-danger" onClick={onClose}>
-                  Descartar
+                  {aviso.confirmLabel}
                 </button>
               </div>
             </div>

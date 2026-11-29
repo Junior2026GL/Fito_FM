@@ -16,6 +16,7 @@ import {
   IconPlus,
   IconRefresh,
   IconSearch,
+  IconShield,
   IconUsers,
   IconXCircle
 } from "../../../components/icons.jsx";
@@ -31,8 +32,20 @@ const ACTIONS = {
   create: { label: "Creación", icon: IconPlus, tone: "blue" },
   update: { label: "Actualización", icon: IconEdit, tone: "indigo" },
   activate: { label: "Activación", icon: IconCheck, tone: "green" },
-  deactivate: { label: "Desactivación", icon: IconBan, tone: "gray" }
+  deactivate: { label: "Desactivación", icon: IconBan, tone: "gray" },
+  "2fa_enable": { label: "2FA activado", icon: IconShield, tone: "green" },
+  "2fa_disable": { label: "2FA desactivado", icon: IconBan, tone: "gray" },
+  "2fa_reset": { label: "2FA restablecido", icon: IconRefresh, tone: "amber" },
+  "2fa_failed": { label: "Código 2FA incorrecto", icon: IconXCircle, tone: "red" },
+  password_failed: { label: "Contraseña incorrecta", icon: IconXCircle, tone: "red" },
+  account_locked: { label: "Cuenta bloqueada", icon: IconLock, tone: "red" },
+  login_blocked: { label: "Intento con cuenta bloqueada", icon: IconLock, tone: "red" }
 };
+
+// Acciones que se resaltan en la tabla
+const FAILED_ACTIONS = ["login_failed", "2fa_failed", "password_failed", "account_locked", "login_blocked"];
+
+const TWO_FACTOR_METHODS = { app: "Con código de la app", respaldo: "Con código de respaldo" };
 
 const ENTITIES = {
   auth: { label: "Autenticación", icon: IconLock },
@@ -54,6 +67,7 @@ const formatDetails = (details) => {
   if (details.name) parts.push(details.name);
   if (details.email) parts.push(details.email);
   if (details.role) parts.push(details.role === "admin" ? "Administrador" : "Usuario");
+  if (details.method) parts.push(TWO_FACTOR_METHODS[details.method]);
   return parts.join(" · ");
 };
 
@@ -224,7 +238,7 @@ export const AuditoriaPage = () => {
                     const ip = formatIp(log.ip_address);
 
                     return (
-                      <tr key={log.id} className={log.action === "login_failed" ? "dt-row-failed" : ""}>
+                      <tr key={log.id} className={FAILED_ACTIONS.includes(log.action) ? "dt-row-failed" : ""}>
                         <td>
                           <div className="dt-date">
                             <span className="dt-date-day">{formatDay(log.created_at)}</span>

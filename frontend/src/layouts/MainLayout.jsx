@@ -4,9 +4,10 @@ import { useAuth } from "../features/auth/context/AuthContext.jsx";
 import { hasModuleAccess } from "../config/modules.js";
 import {
   IconHome, IconUsers, IconMap, IconDashboard, IconAuditoria, IconLogout,
-  IconKey, IconChevronDown, IconMenu, IconCity, IconEdit
+  IconKey, IconChevronDown, IconMenu, IconCity, IconEdit, IconShield
 } from "../components/icons.jsx";
 import { ChangePasswordModal } from "../components/ChangePasswordModal.jsx";
+import { TwoFactorModal } from "../features/auth/components/TwoFactorModal.jsx";
 import { ErrorBoundary } from "../components/ErrorBoundary.jsx";
 import gorraLogo from "../assets/gorra.PNG";
 
@@ -27,6 +28,7 @@ export const MainLayout = () => {
   const pageTitle = PAGE_TITLES[pathname] ?? "Panel de administración";
   const [menuOpen, setMenuOpen] = useState(false);
   const [passwordModalOpen, setPasswordModalOpen] = useState(false);
+  const [twoFactorModalOpen, setTwoFactorModalOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const menuRef = useRef(null);
 
@@ -232,6 +234,18 @@ export const MainLayout = () => {
                 </button>
                 <button
                   type="button"
+                  className="topbar-dropdown-item"
+                  role="menuitem"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setTwoFactorModalOpen(true);
+                  }}
+                >
+                  <IconShield />
+                  Verificación en dos pasos
+                </button>
+                <button
+                  type="button"
                   className="topbar-dropdown-item danger"
                   role="menuitem"
                   onClick={handleLogout}
@@ -266,6 +280,9 @@ export const MainLayout = () => {
 
       {passwordModalOpen && (
         <ChangePasswordModal onClose={() => setPasswordModalOpen(false)} />
+      )}
+      {twoFactorModalOpen && (
+        <TwoFactorModal onClose={() => setTwoFactorModalOpen(false)} />
       )}
     </div>
   );

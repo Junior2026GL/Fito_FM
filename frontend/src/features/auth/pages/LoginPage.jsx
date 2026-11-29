@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams, Navigate } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext.jsx";
 import { login } from "../services/auth.service.js";
+import { TwoFactorStep } from "../components/TwoFactorStep.jsx";
 import { PasswordField, TextField } from "../../../components/DialogFields.jsx";
 import { IconAlert, IconLogIn, IconShield, IconUser } from "../../../components/icons.jsx";
 import logoGorra from "../../../assets/gorra.PNG";
@@ -17,6 +18,8 @@ export const LoginPage = () => {
   const [form, setForm] = useState({ username: "", password: "" });
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
+  // Con verificación en dos pasos: reto del segundo paso (todavía no hay sesión)
+  const [challenge, setChallenge] = useState(null);
 
   // Si ya está autenticado, redirigir al inicio
   if (isAuthenticated) return <Navigate to="/" replace />;
@@ -32,6 +35,17 @@ export const LoginPage = () => {
     onInput: (e) => e.target.setCustomValidity("")
   };
 
+  // Se reemplaza el historial: "atrás" no debe volver al login estando dentro
+  const startSession = (result) => {
+    loginAction(result);
+    navigate("/", { replace: true });
+  };
+
+  const backToCredentials = (notice) => {
+    setChallenge(null);
+    setError(notice);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError(null);
@@ -42,8 +56,12 @@ export const LoginPage = () => {
 
     try {
       const result = await login({ ...form, username });
-      loginAction(result);
-      navigate("/");
+      if (result.twoFactorRequired) {
+        setForm({ username, password: "" });
+        setChallenge(result.challenge);
+      } else {
+        startSession(result);
+      }
     } catch (err) {
       const status = err.response?.status;
       if (status === 400) {
@@ -120,55 +138,64 @@ export const LoginPage = () => {
             </div>
           )}
 
-          <form className="login-form" onSubmit={handleSubmit}>
-            <TextField
-              id="username"
-              name="username"
-              label="Usuario"
-              icon={IconUser}
-              type="text"
-              value={form.username}
-              onChange={handleChange}
-              placeholder="Ingresa tu usuario"
-              autoComplete="username"
-              autoFocus
-              required
-              {...avisoCampoVacio}
+          {challenge ? (
+            <TwoFactorStep
+              challenge={challenge}
+              onSuccess={startSession}
+              onError={setError}
+              onBack={backToCredentials}
             />
+          ) : (
+            <form className="login-form" onSubmit={handleSubmit}>
+              <TextField
+                id="username"
+                name="username"
+                label="Usuario"
+                icon={IconUser}
+                type="text"
+                value={form.username}
+                onChange={handleChange}
+                placeholder="Ingresa tu usuario"
+                autoComplete="username"
+                autoFocus
+                required
+                {...avisoCampoVacio}
+              />
 
-            <PasswordField
-              id="password"
-              name="password"
-              label="Contraseña"
-              value={form.password}
-              onChange={handleChange}
-              autoComplete="current-password"
-              {...avisoCampoVacio}
-              labelAction={
-                // Pendiente: todavía no hay flujo para recuperar la contraseña
-                <button type="button" className="login-forgot">
-                  ¿Olvidaste tu contraseña?
-                </button>
-              }
-            />
+              <PasswordField
+                id="password"
+                name="password"
+                label="Contraseña"
+                value={form.password}
+                onChange={handleChange}
+                autoComplete="current-password"
+                {...avisoCampoVacio}
+                labelAction={
+                  // Pendiente: todavía no hay flujo para recuperar la contraseña
+                  <button type="button" className="login-forgot">
+                    ¿Olvidaste tu contraseña?
+                  </button>
+                }
+              />
 
-            <button
-              type="submit"
-              className="btn btn-primary btn-full login-submit"
-              disabled={loading}
-            >
-              {loading ? (
-                <>
-                  <span className="spinner" /> Ingresando...
-                </>
-              ) : (
-                <>
-                  Iniciar sesión
-                  <IconLogIn />
-                </>
-              )}
-            </button>
-          </form>
+              <button
+                type="submit"
+                className="btn btn-primary btn-full login-submit"
+                disabled={loading}
+              >
+                {loading ? (
+                  <>
+                    <span className="spinner" /> Ingresando...
+                  </>
+                ) : (
+                  <>
+                    Iniciar sesión
+                    <IconLogIn />
+                  </>
+                )}
+              </button>
+            </form>
+          )}
 
           <p className="login-secure">
             <IconShield />

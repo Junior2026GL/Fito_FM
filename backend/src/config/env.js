@@ -22,6 +22,10 @@ const envSchema = z.object({
   JWT_SECRET: z.string().min(10),
   JWT_EXPIRES_IN: z.string().default("8h"),
 
+  // Clave de la verificación en dos pasos (mínimo 32 caracteres, distinta de JWT_SECRET).
+  // Si falta o no cumple, el 2FA se rechaza y el resto del sistema funciona normal.
+  TOTP_ENC_KEY: z.string().optional(),
+
   MAX_FILE_SIZE_MB: z.coerce.number().positive().default(10)
 });
 

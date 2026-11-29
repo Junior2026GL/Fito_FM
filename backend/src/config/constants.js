@@ -1,5 +1,8 @@
 export const APP_NAME = "fito_fm";
 
+// Nombre que muestran las apps de autenticación (Google, Microsoft, Authy)
+export const TOTP_ISSUER = "FITO";
+
 export const HTTP_STATUS = Object.freeze({
   OK: 200,
   CREATED: 201,

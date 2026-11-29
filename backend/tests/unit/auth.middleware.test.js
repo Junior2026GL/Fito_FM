@@ -20,11 +20,11 @@ const createRes = () => {
 };
 
 const requestWith = (payload, options = {}) => {
-  const token = jwt.sign(payload, SECRET, options);
+  const token = jwt.sign({ typ: "access", ...payload }, SECRET, options);
   return { headers: { authorization: `Bearer ${token}` } };
 };
 
-const accountInDb = (account) => execute.mockResolvedValue([[account]]);
+const accountInDb = (account) => execute.mockResolvedValue([[{ role: "user", ...account }]]);
 
 describe("requireAuth", () => {
   beforeEach(() => {
@@ -97,15 +97,29 @@ describe("requireAuth", () => {
     expect(next).not.toHaveBeenCalled();
   });
 
-  it("trata un token anterior a la versión como versión 0", async () => {
+  it.each([
+    ["sin tipo", { typ: undefined }],
+    ["de recuperación de contraseña", { typ: "password_reset" }]
+  ])("rechaza un token %s", async (_case, extra) => {
     accountInDb({ is_active: 1, token_version: 0 });
-    const req = requestWith({ sub: 7, role: "admin" });
     const res = createRes();
     const next = vi.fn();
 
-    await requireAuth(req, res, next);
+    await requireAuth(requestWith({ sub: 7, ver: 0, ...extra }), res, next);
+
+    expect(res.status).toHaveBeenCalledWith(401);
+    expect(next).not.toHaveBeenCalled();
+  });
+
+  it("usa el rol de la base de datos y no el del token", async () => {
+    accountInDb({ is_active: 1, token_version: 0, role: "user" });
+    const req = requestWith({ sub: 7, role: "admin", ver: 0 });
+    const next = vi.fn();
+
+    await requireAuth(req, createRes(), next);
 
     expect(next).toHaveBeenCalledOnce();
+    expect(req.user.role).toBe("user");
   });
 
   it("pasa los errores de base de datos al manejador de errores", async () => {

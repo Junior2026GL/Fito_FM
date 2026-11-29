@@ -23,7 +23,13 @@ api.interceptors.response.use(
     // limpiamos la sesión y redirigimos al login.
     const isLoginRequest = error.config?.url?.includes("/auth/login");
 
-    if (error.response?.status === 401 && !isLoginRequest) {
+    // Si la petición salió con un token que ya se reemplazó (cambio de contraseña o de la
+    // verificación en dos pasos), su rechazo no significa que la sesión actual terminó.
+    const sentWith = error.config?.headers?.Authorization;
+    const currentToken = localStorage.getItem("fito_fm_token");
+    const isStaleRequest = Boolean(currentToken && sentWith && sentWith !== `Bearer ${currentToken}`);
+
+    if (error.response?.status === 401 && !isLoginRequest && !isStaleRequest) {
       localStorage.removeItem("fito_fm_token");
       localStorage.removeItem("fito_fm_user");
       window.location.replace("/login?expired=1");

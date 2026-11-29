@@ -192,6 +192,7 @@ button {
   font-weight: 600;
   color: #172033;
   text-align: left;
+  white-space: nowrap;
   transition: background 0.15s, color 0.15s;
 }
 
@@ -5062,4 +5063,103 @@ button.dc-crumb:hover {
   .jrv-search-field { flex: 1 1 auto; }
   .jrv-card { padding: 18px; }
   .jrv-total { align-items: flex-start; }
+}
+
+/* ============================================================
+   VERIFICACIÓN EN DOS PASOS
+   ============================================================ */
+.login-2fa-intro {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.login-2fa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* En el teléfono la barra del navegador reduce el alto visible */
+@supports (height: 100dvh) {
+  .dlg-modal {
+    max-height: calc(100dvh - 48px);
+  }
+}
+
+.tfa-text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.tfa-qr {
+  flex-shrink: 0;
+  align-self: center;
+  width: 200px;
+  height: 200px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.tfa-secret {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tfa-secret code,
+.tfa-codes li {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-weight: 700;
+  color: #0f172a;
+  background: #f8fafd;
+  border: 1px solid #dbe3f0;
+  border-radius: 10px;
+}
+
+.tfa-secret code {
+  padding: 10px 12px;
+  font-size: 0.875rem;
+  text-align: center;
+  overflow-wrap: break-word;
+  user-select: all;
+}
+
+a.dlg-link-btn {
+  text-decoration: none;
+}
+
+.tfa-codes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tfa-codes li {
+  padding: 9px 4px;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.tfa-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.tfa-check input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }

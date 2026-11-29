@@ -166,9 +166,13 @@ export const setActive = async (id, isActive) => {
   return findById(id);
 };
 
+// Restablecer la contraseña cierra las sesiones y desbloquea la cuenta; no toca el 2FA
 export const updatePasswordHash = async (id, passwordHash) => {
   await pool.execute(
-    "UPDATE users SET password_hash = ?, token_version = token_version + 1 WHERE id = ?",
+    `UPDATE users
+     SET password_hash = ?, token_version = token_version + 1,
+         failed_login_attempts = 0, locked_until = NULL
+     WHERE id = ?`,
     [passwordHash, id]
   );
 };

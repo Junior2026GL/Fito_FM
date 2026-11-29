@@ -1,6 +1,5 @@
-import jwt from "jsonwebtoken";
-import { env } from "../../config/env.js";
 import { pool } from "../../infrastructure/database/connection.js";
+import { verifyAccessToken } from "../security/token.js";
 
 const unauthorized = (res, message) =>
   res.status(401).json({ success: false, message });
@@ -15,28 +14,30 @@ export const requireAuth = async (req, res, next) => {
   let payload;
 
   try {
-    payload = jwt.verify(authorization.slice(7), env.JWT_SECRET);
+    payload = verifyAccessToken(authorization.slice(7));
   } catch {
     return unauthorized(res, "Token inválido o vencido");
   }
 
+  let account;
+
   try {
-    // La sesión solo es válida si la cuenta sigue activa y la versión del token
-    // coincide con la actual (cambia al restablecer contraseña, desactivar o cambiar permisos).
+    // La sesión solo es válida si la cuenta sigue activa y la versión del token coincide con la
+    // actual (cambia con la contraseña, el 2FA, la desactivación o los permisos).
     const [rows] = await pool.execute(
-      "SELECT is_active, token_version FROM users WHERE id = ? LIMIT 1",
+      "SELECT is_active, token_version, role FROM users WHERE id = ? LIMIT 1",
       [payload.sub]
     );
-    const account = rows[0];
-
-    // Los tokens emitidos antes de existir la versión equivalen a la versión 0
-    if (!account || !account.is_active || account.token_version !== (payload.ver ?? 0)) {
-      return unauthorized(res, "Tu sesión ya no es válida. Inicia sesión nuevamente");
-    }
+    account = rows[0];
   } catch (error) {
     return next(error);
   }
 
-  req.user = payload;
+  if (!account || !account.is_active || account.token_version !== payload.ver) {
+    return unauthorized(res, "Tu sesión ya no es válida. Inicia sesión nuevamente");
+  }
+
+  // El rol que vale es el de la base de datos, no el que viaja en el token
+  req.user = { ...payload, role: account.role };
   next();
 };
