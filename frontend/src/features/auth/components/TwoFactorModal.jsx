@@ -10,8 +10,11 @@ import {
 } from "../services/auth.service.js";
 import { Dialog, DialogError, DialogSection } from "../../../components/Dialog.jsx";
 import { PasswordField, TextField } from "../../../components/DialogFields.jsx";
-import { IconCheckCircle, IconCopy, IconShield } from "../../../components/icons.jsx";
+import { IconCheckCircle, IconCopy, IconKey, IconShield } from "../../../components/icons.jsx";
 import { BackupCodes } from "./BackupCodes.jsx";
+
+const TOTAL_BACKUP_CODES = 8;
+const LOW_BACKUP_CODES = 2;
 
 const UNSAVED_CODES_WARNING = {
   title: "¿Cerrar sin guardar tus códigos?",
@@ -37,6 +40,42 @@ const Footer = ({ onCancel, cancelLabel = "Cancelar", children }) => (
     </button>
     {children}
   </div>
+);
+
+const backupCodesHint = (remaining) => {
+  if (remaining > LOW_BACKUP_CODES) {
+    return "Sirven para entrar si no tienes tu teléfono. Cada uno funciona una sola vez.";
+  }
+  const warning = remaining === 0 ? "No te queda ninguno." : "Te quedan pocos.";
+  return `${warning} Para obtener códigos nuevos, desactiva la verificación y vuelve a activarla.`;
+};
+
+/** Resumen cuando ya está activa: desde cuándo y cuántos códigos de respaldo quedan. */
+const ActiveSummary = ({ enabledAt, remaining }) => (
+  <>
+    <div className="tfa-status">
+      <span className="tfa-status-icon"><IconShield /></span>
+      <h3 className="tfa-status-title">Tu cuenta está protegida</h3>
+      <p className="tfa-status-date">Activa desde el {formatDate(enabledAt)}</p>
+    </div>
+
+    <div className={`tfa-card${remaining <= LOW_BACKUP_CODES ? " is-low" : ""}`}>
+      <div className="tfa-card-head">
+        <span className="tfa-card-icon"><IconKey /></span>
+        <h4 className="tfa-card-title">Códigos de respaldo</h4>
+        <span className="tfa-card-count">
+          <strong>{remaining}</strong> de {TOTAL_BACKUP_CODES}
+        </span>
+      </div>
+      {/* Un segmento por código; el texto de arriba ya dice la cantidad */}
+      <div className="tfa-meter" aria-hidden="true">
+        {Array.from({ length: TOTAL_BACKUP_CODES }, (_, index) => (
+          <span key={index} className={index < remaining ? "is-available" : ""} />
+        ))}
+      </div>
+      <p className="tfa-card-text">{backupCodesHint(remaining)}</p>
+    </div>
+  </>
 );
 
 /** Activar y desactivar la verificación en dos pasos desde el menú del usuario. */
@@ -281,24 +320,21 @@ export const TwoFactorModal = ({ onClose }) => {
       case "active":
         return (
           <>
-            <div className="dlg-body dlg-success">
-              <span className="dlg-success-icon"><IconCheckCircle /></span>
-              <h3 className="dlg-success-title">Activada</h3>
-              <p className="dlg-success-text">
-                Desde el {formatDate(status.enabledAt)}. Te quedan {status.backupCodesRemaining} de
-                8 códigos de respaldo.
-              </p>
-              {status.backupCodesRemaining <= 2 && (
-                <div className="dlg-note">
-                  <span>Para obtener códigos nuevos, desactívala y vuelve a activarla.</span>
-                </div>
-              )}
+            <div className="dlg-body">
+              <ActiveSummary
+                enabledAt={status.enabledAt}
+                remaining={status.backupCodesRemaining}
+              />
             </div>
-            <Footer onCancel={onClose} cancelLabel="Cerrar">
-              <button type="button" className="dlg-btn dlg-btn-danger" onClick={() => goTo("disable")}>
+            {/* Desactivar queda aparte y sin relleno: no es la acción habitual */}
+            <div className="dlg-footer tfa-footer-split">
+              <button type="button" className="dlg-btn tfa-btn-disable" onClick={() => goTo("disable")}>
                 Desactivar
               </button>
-            </Footer>
+              <button type="button" className="dlg-btn dlg-btn-primary" onClick={onClose}>
+                Listo
+              </button>
+            </div>
           </>
         );
 

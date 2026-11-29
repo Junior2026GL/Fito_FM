@@ -5163,3 +5163,148 @@ a.dlg-link-btn {
   height: 18px;
   flex-shrink: 0;
 }
+
+/* Resumen cuando está activa */
+.tfa-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.tfa-status-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  color: #ffffff;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  box-shadow: 0 0 0 8px #dcfce7, 0 12px 24px rgba(21, 128, 61, 0.25);
+}
+
+.tfa-status-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.tfa-status-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #0f172a;
+}
+
+.tfa-status-date {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.tfa-card {
+  flex-shrink: 0;
+  padding: 16px;
+  background: #f8fafd;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.tfa-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tfa-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  color: #123a8f;
+  background: #e5edfb;
+}
+
+.tfa-card-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.tfa-card-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.tfa-card-count {
+  font-size: 0.8rem;
+  white-space: nowrap;
+  color: #64748b;
+}
+
+.tfa-card-count strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.tfa-meter {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+  margin: 12px 0 10px;
+}
+
+.tfa-meter span {
+  height: 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.tfa-meter span.is-available {
+  background: linear-gradient(90deg, #1d6df0 0%, #123a8f 100%);
+}
+
+.tfa-card-text {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.tfa-card.is-low {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.tfa-card.is-low .tfa-meter span.is-available {
+  background: #f59e0b;
+}
+
+.tfa-card.is-low .tfa-card-text {
+  color: #92400e;
+}
+
+.tfa-footer-split {
+  justify-content: space-between;
+}
+
+.tfa-btn-disable {
+  color: #b91c1c;
+  background: transparent;
+  border-color: #fecaca;
+}
+
+.tfa-btn-disable:hover {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
