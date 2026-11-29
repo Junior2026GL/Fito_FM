@@ -286,7 +286,7 @@ export const TwoFactorModal = ({ onClose }) => {
                 pattern="[0-9]{3} ?[0-9]{3}"
                 title="Escribe los 6 dígitos que muestra tu app"
                 maxLength={7}
-                placeholder="123456"
+                placeholder="••••••"
                 required
               />
             </div>

@@ -79,7 +79,7 @@ export const TwoFactorStep = ({ challenge, onSuccess, onError, onBack }) => {
           setCode(event.target.value);
         }}
         onInvalid={(event) => event.target.setCustomValidity(invalidMessage)}
-        placeholder={useBackup ? "XXXXX-XXXXX" : "123456"}
+        placeholder={useBackup ? "•••••-•••••" : "••••••"}
         autoComplete="one-time-code"
         inputMode={useBackup ? "text" : "numeric"}
         autoCapitalize={useBackup ? "characters" : "off"}

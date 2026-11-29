@@ -5089,6 +5089,26 @@ button.dc-crumb:hover {
   }
 }
 
+/* Campos de código: dígitos grandes y separados, con puntos como guía */
+.dlg-input[autocomplete="one-time-code"] {
+  padding-right: 12px; /* no lleva botón a la derecha */
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.4em;
+}
+
+/* El de respaldo es más largo (11 caracteres): menos separación para que quepa en el teléfono */
+.dlg-input[autocomplete="one-time-code"][maxlength="12"] {
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dlg-input[autocomplete="one-time-code"]::placeholder {
+  color: #c3cede;
+}
+
 .tfa-text {
   margin: 0;
   font-size: 0.875rem;
