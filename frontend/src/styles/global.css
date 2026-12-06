@@ -710,26 +710,6 @@ button {
   filter: drop-shadow(0 22px 28px rgba(2, 8, 23, 0.45));
 }
 
-/* Barra de carga bajo los zapatos: misma animación que el anillo del logo del menú */
-/* Barra por segmentos (uno por casilla): ocupa todo el ancho del panel azul, que tiene 40px de relleno a cada lado */
-.login-mascot-bar {
-  position: absolute;
-  left: 50%;
-  bottom: 3%;
-  display: flex;
-  gap: 4px;
-  width: calc(100cqw + 80px);
-  height: 10px;
-  transform: translateX(-50%);
-}
-
-.login-mascot-bar span {
-  flex: 1;
-  min-width: 0;
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 3px;
-}
-
 /* ── Panel derecho ────────────────────────────────────── */
 .login-form-side {
   position: relative;
