@@ -119,6 +119,12 @@ export const LoginPage = () => {
             <div className="login-logo-circle">
               <img src={logoGorra} alt="La Gorra Azul" className="login-outer-logo" />
             </div>
+            {!challenge && (
+              <>
+                <h1 className="login-title">Bienvenido</h1>
+                <p className="login-subtitle">Ingresa tus credenciales para continuar</p>
+              </>
+            )}
           </div>
 
           {sessionExpired && !error && (
@@ -169,6 +175,7 @@ export const LoginPage = () => {
                 value={form.password}
                 onChange={handleChange}
                 autoComplete="current-password"
+                placeholder="Ingresa tu contraseña"
                 {...avisoCampoVacio}
                 labelAction={
                   // Pendiente: todavía no hay flujo para recuperar la contraseña

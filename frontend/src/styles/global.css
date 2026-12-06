@@ -728,28 +728,24 @@ button {
   min-width: 0;
   background: rgba(255, 255, 255, 0.12);
   border-radius: 3px;
-  animation: loginComet 2.4s linear infinite;
-  animation-delay: calc(var(--i) * 0.085s);
+  transform-origin: bottom;
+  animation: loginWave 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.09s);
 }
 
-/* Cometa: la cabeza blanca y brillante pasa por cada bloque y deja una cola que se apaga hacia atrás */
-@keyframes loginComet {
-  0% {
+/* Onda: cada bloque sube y se ilumina en azul claro, y el siguiente lo sigue */
+@keyframes loginWave {
+  0%, 100% {
     background: rgba(255, 255, 255, 0.12);
     box-shadow: none;
     transform: scaleY(1);
   }
-  2% {
-    background: #ffffff;
-    box-shadow: 0 0 18px 5px rgba(255, 255, 255, 0.85), 0 0 36px 10px rgba(122, 167, 234, 0.45);
-    transform: scaleY(1.7);
+  18% {
+    background: #9cc2f7;
+    box-shadow: 0 0 14px 3px rgba(122, 167, 234, 0.55);
+    transform: scaleY(2.2);
   }
-  9% {
-    background: rgba(255, 255, 255, 0.7);
-    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.4);
-    transform: scaleY(1.25);
-  }
-  24%, 100% {
+  40% {
     background: rgba(255, 255, 255, 0.12);
     box-shadow: none;
     transform: scaleY(1);
@@ -832,8 +828,19 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 6px 0 26px;
+  margin: 6px 0 22px;
   text-align: center;
+}
+
+.login-brandhead .login-title {
+  margin: 20px 0 4px;
+  font-size: 1.5rem;
+}
+
+.login-brandhead .login-subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #64748b;
 }
 
 .login-eyebrow {
@@ -979,11 +986,33 @@ button {
   color: #1d4ed8;
   background: none;
   border: none;
-  text-decoration: underline;
+  text-decoration: none;
   cursor: pointer;
+  transition: color 0.15s;
 }
 
-.login-forgot:hover { color: #0b2a6b; }
+.login-forgot:hover { color: #0b2a6b; text-decoration: underline; }
+
+/* ── Movimiento suave ─────────────────────────────────── */
+@keyframes loginRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes loginFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.login-form-box { animation: loginRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.login-mascot { animation: loginRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both, loginFloat 6s ease-in-out 0.7s infinite; }
+.login-logo-circle { transition: transform 0.3s ease; }
+.login-logo-circle:hover { transform: scale(1.03); }
+.login-form-box .dlg-input::placeholder { color: #94a3b8; }
+
+@media (prefers-reduced-motion: reduce) {
+  .login-form-box, .login-mascot { animation: none; }
+}
 
 .login-submit {
   height: 48px;
