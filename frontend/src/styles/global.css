@@ -728,32 +728,6 @@ button {
   min-width: 0;
   background: rgba(255, 255, 255, 0.12);
   border-radius: 3px;
-  transform-origin: bottom;
-  animation: loginWave 2.6s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 0.09s);
-}
-
-/* Onda: cada bloque sube y se ilumina en azul claro, y el siguiente lo sigue */
-@keyframes loginWave {
-  0%, 100% {
-    background: rgba(255, 255, 255, 0.12);
-    box-shadow: none;
-    transform: scaleY(1);
-  }
-  18% {
-    background: #9cc2f7;
-    box-shadow: 0 0 14px 3px rgba(122, 167, 234, 0.55);
-    transform: scaleY(2.2);
-  }
-  40% {
-    background: rgba(255, 255, 255, 0.12);
-    box-shadow: none;
-    transform: scaleY(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .login-mascot-bar span { animation: none; background: rgba(255, 255, 255, 0.82); }
 }
 
 /* ── Panel derecho ────────────────────────────────────── */
