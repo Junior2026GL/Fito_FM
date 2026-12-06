@@ -2751,6 +2751,7 @@ button {
    HOME
    ============================================================ */
 .home-hero {
+  position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
