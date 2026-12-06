@@ -1027,6 +1027,162 @@ button {
   color: #94a3b8;
 }
 
+/* ── Rediseño de la tarjeta del formulario ────────────── */
+.login-form-box {
+  width: min(440px, 100%);
+  padding: 36px 40px 26px;
+  border-radius: 28px;
+  border: 1px solid rgba(26, 83, 168, 0.06);
+  background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+  box-shadow:
+    0 2px 4px rgba(12, 36, 97, 0.04),
+    0 12px 32px rgba(12, 36, 97, 0.1),
+    0 32px 72px rgba(12, 36, 97, 0.12);
+}
+
+.login-form-box::before { height: 5px; }
+
+.login-brandhead { margin: 0 0 26px; }
+
+.login-brandhead .login-logo-circle {
+  width: 132px;
+  height: 132px;
+  border-width: 2px;
+  box-shadow:
+    0 0 0 6px rgba(26, 83, 168, 0.08),
+    0 0 0 12px rgba(26, 83, 168, 0.04),
+    0 16px 36px rgba(12, 36, 97, 0.18);
+}
+
+.login-brandhead .login-outer-logo {
+  width: 136px;
+  transform: translate(-1.4px, 5.5px);
+}
+
+.login-brandhead .login-title {
+  margin: 24px 0 6px;
+  font-size: 1.65rem;
+  letter-spacing: -0.03em;
+  background: linear-gradient(100deg, #0b1f4d 0%, #1a53a8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.login-brandhead .login-subtitle {
+  font-size: 0.875rem;
+  color: #6b7c93;
+}
+
+.login-brandhead .login-xmas-greeting {
+  margin-top: 14px;
+  padding: 4px 14px;
+  font-size: 13px;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  border-radius: 999px;
+}
+
+.login-form-box .login-form { gap: 18px; }
+
+.login-form-box .login-form .dlg-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #1e293b;
+}
+
+.login-form-box .login-form .dlg-input {
+  height: 52px;
+  padding-left: 48px;
+  font-size: 0.9375rem;
+  background: #f3f6fc;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  box-shadow: none;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-form-box .login-form .dlg-input:hover {
+  background: #ecf1fa;
+  border-color: transparent;
+}
+
+.login-form-box .login-form .dlg-input:focus {
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12), 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+.login-form-box .login-form .dlg-input-icon {
+  left: 17px;
+  color: #8697b3;
+  transition: color 0.2s;
+}
+
+.login-form-box .login-form .dlg-input-icon svg { width: 18px; height: 18px; }
+
+.login-form-box .login-form .dlg-input-eye { right: 10px; }
+
+.login-form-box .login-submit {
+  position: relative;
+  overflow: hidden;
+  height: 54px;
+  margin-top: 10px;
+  border-radius: 16px;
+  font-size: 1rem;
+  background: linear-gradient(110deg, #2563eb 0%, #1a4fb8 50%, #0b2a6b 100%);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Brillo que cruza el botón al pasar el cursor */
+.login-form-box .login-submit::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+  pointer-events: none;
+}
+
+.login-form-box .login-submit:hover:not(:disabled)::after { left: 120%; }
+
+.login-form-box .login-secure {
+  margin: 22px auto 0;
+  padding: 8px 14px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid #e6edf8;
+  border-radius: 999px;
+  background: #f7f9fd;
+  font-size: 0.7rem;
+  color: #7b8ba3;
+}
+
+/* Los elementos entran uno tras otro */
+.login-brandhead > *,
+.login-form .dlg-field,
+.login-form .login-submit {
+  animation: loginRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.login-brandhead > :nth-child(2) { animation-delay: 0.08s; }
+.login-brandhead > :nth-child(3) { animation-delay: 0.14s; }
+.login-brandhead > :nth-child(4) { animation-delay: 0.2s; }
+.login-form .dlg-field:nth-child(1) { animation-delay: 0.22s; }
+.login-form .dlg-field:nth-child(2) { animation-delay: 0.3s; }
+.login-form .login-submit { animation-delay: 0.38s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .login-brandhead > *,
+  .login-form .dlg-field,
+  .login-form .login-submit { animation: none; }
+}
+
 /* ── Responsive ───────────────────────────────────────── */
 @media (max-width: 900px) {
   /* En pantallas pequeñas solo se ve el formulario, a pantalla completa */
