@@ -3,6 +3,9 @@ import { useNavigate, useSearchParams, Navigate } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext.jsx";
 import { login } from "../services/auth.service.js";
+import { SnowEffect } from "../../../components/SnowEffect.jsx";
+import { ChristmasScenery } from "../../../components/ChristmasScenery.jsx";
+import { esTemporadaNavidena } from "../../../utils/temporada.js";
 import { TwoFactorStep } from "../components/TwoFactorStep.jsx";
 import { PasswordField, TextField } from "../../../components/DialogFields.jsx";
 import { IconAlert, IconLogIn, IconShield, IconUser } from "../../../components/icons.jsx";
@@ -91,9 +94,16 @@ export const LoginPage = () => {
   };
 
   const year = new Date().getFullYear();
+  const navidad = esTemporadaNavidena();
 
   return (
     <div className="login-layout">
+      {navidad && (
+        <>
+          <SnowEffect />
+          <ChristmasScenery />
+        </>
+      )}
       <div className="login-shell">
       {/* Lado izquierdo – branding */}
       <aside className="login-brand-side">
@@ -123,6 +133,7 @@ export const LoginPage = () => {
               <>
                 <h1 className="login-title">Bienvenido</h1>
                 <p className="login-subtitle">Ingresa tus credenciales para continuar</p>
+                {navidad && <div className="xmas-greeting login-xmas-greeting">🎄 ¡Feliz Navidad! ✨</div>}
               </>
             )}
           </div>
