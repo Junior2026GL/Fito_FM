@@ -607,8 +607,10 @@ button {
   justify-content: center;
   min-height: 100vh;
   padding: 40px 24px;
-  background-color: #b9cde4;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .25  0 0 0 0 .38  0 0 0 0 .6  0 0 0 .4 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 45%, rgba(46, 105, 200, 0.45) 0%, rgba(46, 105, 200, 0) 70%),
+    linear-gradient(160deg, #071223 0%, #0b1f4d 50%, #123a8f 100%);
+  background-attachment: fixed;
 }
 
 .login-shell {
@@ -618,7 +620,8 @@ button {
   min-height: min(760px, calc(100vh - 80px));
   overflow: hidden;
   border-radius: 32px;
-  box-shadow: 0 30px 80px rgba(11, 31, 77, 0.3), 0 8px 24px rgba(11, 31, 77, 0.12);
+  border: 4px solid #ffffff;
+  box-shadow: 0 30px 80px rgba(2, 8, 23, 0.5), 0 8px 24px rgba(2, 8, 23, 0.25);
 }
 
 /* ── Panel izquierdo ──────────────────────────────────── */
@@ -1036,6 +1039,7 @@ button {
     grid-template-columns: 1fr;
     min-height: 100vh;
     border-radius: 0;
+    border: 0;
     box-shadow: none;
   }
 
