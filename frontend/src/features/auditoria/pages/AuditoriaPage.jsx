@@ -132,7 +132,7 @@ export const AuditoriaPage = () => {
   };
 
   return (
-    <>
+    <div className="audit-page">
       <div className="dt-header">
         <div className="dt-header-main">
           <span className="dt-header-icon"><IconAuditoria /></span>
@@ -292,6 +292,6 @@ export const AuditoriaPage = () => {
           )}
         </div>
       )}
-    </>
+    </div>
   );
 };

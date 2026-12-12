@@ -5672,14 +5672,12 @@ a.dlg-link-btn {
   .jrv-casillas > .jrv-casilla { min-width: 62px; }
 }
 
-/* ── Auditoría compacta: columnas a la medida de su contenido y filas más bajas ── */
+/* ── Auditoría: página más angosta y centrada, con filas bajas ── */
+.audit-page { max-width: 1150px; margin: 0 auto; }
+
 .dt-compact th,
 .dt-compact td { padding-top: 9px; padding-bottom: 9px; }
 
-/* La última columna (IP) absorbe el ancho sobrante: no quedan huecos entre columnas */
-.dt-compact th:not(:last-child),
-.dt-compact td:not(:last-child):not([colspan]) { width: 1%; padding-right: 44px; white-space: nowrap; }
-
-.dt-compact td.dt-details { min-width: 260px; white-space: normal; }
+.dt-compact td:not(.dt-details) { white-space: nowrap; }
 
 .dt-compact .dt-date { flex-direction: row; align-items: center; gap: 10px; }
