@@ -21,6 +21,32 @@ const PAGE_TITLES = {
   "/usuarios": "Usuarios"
 };
 
+// Menú lateral agrupado; cada opción se muestra solo si el usuario tiene acceso
+const MENU = [
+  {
+    titulo: "General",
+    opciones: [
+      { to: "/", texto: "Inicio", icono: IconHome, end: true },
+      { to: "/dashboard", texto: "Dashboard", icono: IconDashboard, modulo: "dashboard" }
+    ]
+  },
+  {
+    titulo: "Elecciones",
+    opciones: [
+      { to: "/diputados", texto: "Diputados Elecciones Generales 2025", icono: IconMap, modulo: "diputados" },
+      { to: "/distrito-central", texto: "Distrito Central", icono: IconCity, modulo: "distrito_central" },
+      { to: "/jrv", texto: "Editar JRV", icono: IconEdit, modulo: "jrv" }
+    ]
+  },
+  {
+    titulo: "Administración",
+    opciones: [
+      { to: "/auditoria", texto: "Auditoría", icono: IconAuditoria, modulo: "auditoria" },
+      { to: "/usuarios", texto: "Usuarios", icono: IconUsers, soloAdmin: true }
+    ]
+  }
+];
+
 export const MainLayout = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -83,6 +109,14 @@ export const MainLayout = () => {
         .toUpperCase()
     : "?";
 
+  const grupos = MENU.map((grupo) => ({
+    ...grupo,
+    opciones: grupo.opciones.filter((o) => {
+      if (o.soloAdmin) return user?.role === "admin";
+      return !o.modulo || hasModuleAccess(user, o.modulo);
+    })
+  })).filter((grupo) => grupo.opciones.length > 0);
+
   return (
     <div className="app-shell">
       {/* ── SIDEBAR ── */}
@@ -107,76 +141,23 @@ export const MainLayout = () => {
             if (event.target.closest("a")) setSidebarOpen(false);
           }}
         >
-          <div className="sidebar-section">Menú</div>
-          <NavLink
-            to="/"
-            end
-            className={({ isActive }) => `sidebar-link${isActive ? " active" : ""}`}
-          >
-            <span className="sidebar-icon"><IconHome /></span>
-            <span className="sidebar-label">Inicio</span>
-          </NavLink>
-
-          {hasModuleAccess(user, "dashboard") && (
-            <NavLink
-              to="/dashboard"
-              className={({ isActive }) => `sidebar-link${isActive ? " active" : ""}`}
-            >
-              <span className="sidebar-icon"><IconDashboard /></span>
-              <span className="sidebar-label">Dashboard</span>
-            </NavLink>
-          )}
-
-          {hasModuleAccess(user, "diputados") && (
-            <NavLink
-              to="/diputados"
-              title="Diputados Elecciones Generales 2025"
-              className={({ isActive }) => `sidebar-link${isActive ? " active" : ""}`}
-            >
-              <span className="sidebar-icon"><IconMap /></span>
-              <span className="sidebar-label">Diputados Elecciones Generales 2025</span>
-            </NavLink>
-          )}
-
-          {hasModuleAccess(user, "distrito_central") && (
-            <NavLink
-              to="/distrito-central"
-              className={({ isActive }) => `sidebar-link${isActive ? " active" : ""}`}
-            >
-              <span className="sidebar-icon"><IconCity /></span>
-              <span className="sidebar-label">Distrito Central</span>
-            </NavLink>
-          )}
-
-          {hasModuleAccess(user, "jrv") && (
-            <NavLink
-              to="/jrv"
-              className={({ isActive }) => `sidebar-link${isActive ? " active" : ""}`}
-            >
-              <span className="sidebar-icon"><IconEdit /></span>
-              <span className="sidebar-label">Editar JRV</span>
-            </NavLink>
-          )}
-
-          {hasModuleAccess(user, "auditoria") && (
-            <NavLink
-              to="/auditoria"
-              className={({ isActive }) => `sidebar-link${isActive ? " active" : ""}`}
-            >
-              <span className="sidebar-icon"><IconAuditoria /></span>
-              <span className="sidebar-label">Auditoría</span>
-            </NavLink>
-          )}
-
-          {user?.role === "admin" && (
-            <NavLink
-              to="/usuarios"
-              className={({ isActive }) => `sidebar-link${isActive ? " active" : ""}`}
-            >
-              <span className="sidebar-icon"><IconUsers /></span>
-              <span className="sidebar-label">Usuarios</span>
-            </NavLink>
-          )}
+          {grupos.map((grupo) => (
+            <div className="sidebar-group" key={grupo.titulo}>
+              <div className="sidebar-section">{grupo.titulo}</div>
+              {grupo.opciones.map(({ to, texto, icono: Icono, end }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  end={end}
+                  title={texto}
+                  className={({ isActive }) => `sidebar-link${isActive ? " active" : ""}`}
+                >
+                  <span className="sidebar-icon"><Icono /></span>
+                  <span className="sidebar-label">{texto}</span>
+                </NavLink>
+              ))}
+            </div>
+          ))}
         </nav>
       </aside>
 
