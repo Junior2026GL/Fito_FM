@@ -212,9 +212,7 @@ button {
 
 .page-container {
   width: 100%;
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 28px 32px;
+  padding: 24px;
 }
 
 /* ============================================================
