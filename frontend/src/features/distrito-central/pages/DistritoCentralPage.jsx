@@ -4,7 +4,7 @@ import { FiltrosDistrito } from "../components/FiltrosDistrito.jsx";
 import { VotosPorPosicion } from "../components/VotosPorPosicion.jsx";
 import { DesgloseTabla } from "../components/DesgloseTabla.jsx";
 import { centroKey, centroLabel, formatCiudad, formatNumber } from "../utils.js";
-import { IconAlert, IconCheck, IconCity, IconInbox, IconList, IconMap, IconUsers } from "../../../components/icons.jsx";
+import { IconAlert, IconCheck, IconChevronRight, IconCity, IconHome, IconInbox, IconList, IconMap, IconMapPin, IconUsers } from "../../../components/icons.jsx";
 
 // `texto` muestra un valor que no es numérico (ej. la categoría) tal cual
 const Kpi = ({ label, value, texto, color, icon, cargando }) => (
@@ -129,10 +129,10 @@ export const DistritoCentralPage = () => {
   };
 
   const migas = [
-    { texto: "Distrito Central", onClick: limpiar, activa: !ciudad && !sector && !centro },
-    ciudad && { texto: formatCiudad(ciudad), onClick: () => elegirCiudad(ciudad), activa: !sector && !centro },
-    sector && { texto: sector, onClick: () => elegirSector(sector), activa: !centro },
-    centroSeleccionado && { texto: centroLabel(centroSeleccionado), activa: true }
+    { nivel: "Distrito", icono: <IconMap />, texto: "Distrito Central", onClick: limpiar, activa: !ciudad && !sector && !centro },
+    ciudad && { nivel: "Ciudad", icono: <IconCity />, texto: formatCiudad(ciudad), onClick: () => elegirCiudad(ciudad), activa: !sector && !centro },
+    sector && { nivel: "Sector", icono: <IconMapPin />, texto: sector, onClick: () => elegirSector(sector), activa: !centro },
+    centroSeleccionado && { nivel: "Centro de votación", icono: <IconHome />, texto: centroLabel(centroSeleccionado), activa: true }
   ].filter(Boolean);
 
   const totales = resumen?.totales;
@@ -186,16 +186,25 @@ export const DistritoCentralPage = () => {
 
       {opciones && (
         <nav className="dc-breadcrumb" aria-label="Alcance de la consulta">
-          {migas.map((miga, index) => (
-            <span key={miga.texto} className="dc-crumb-wrap">
-              {index > 0 && <span className="dc-crumb-sep" aria-hidden="true">›</span>}
-              {miga.activa || !miga.onClick ? (
-                <span className="dc-crumb active">{miga.texto}</span>
-              ) : (
-                <button type="button" className="dc-crumb" onClick={miga.onClick}>{miga.texto}</button>
-              )}
-            </span>
-          ))}
+          {migas.map((miga, index) => {
+            const clicable = !miga.activa && Boolean(miga.onClick);
+            const Etiqueta = clicable ? "button" : "span";
+            return (
+              <span key={miga.nivel} className="dc-crumb-wrap">
+                {index > 0 && <span className="dc-crumb-sep" aria-hidden="true"><IconChevronRight /></span>}
+                <Etiqueta
+                  className={clicable ? "dc-crumb" : "dc-crumb active"}
+                  {...(clicable ? { type: "button", onClick: miga.onClick } : { "aria-current": "location" })}
+                >
+                  <span className="dc-crumb-icon" aria-hidden="true">{miga.icono}</span>
+                  <span className="dc-crumb-body">
+                    <span className="dc-crumb-level">{miga.nivel}</span>
+                    <span className="dc-crumb-text">{miga.texto}</span>
+                  </span>
+                </Etiqueta>
+              </span>
+            );
+          })}
         </nav>
       )}
 

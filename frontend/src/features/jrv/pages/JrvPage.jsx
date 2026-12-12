@@ -43,16 +43,6 @@ const JrvCard = ({ jrv, onSaved }) => {
     0
   );
 
-  // De la casilla más votada a la menos votada (empates por número de casilla).
-  // Depende solo de los votos guardados: mientras se edita el orden no cambia.
-  const orden = useMemo(
-    () =>
-      [...CASILLAS].sort(
-        (a, b) => (Number(jrv[`c${b}`]) || 0) - (Number(jrv[`c${a}`]) || 0) || a - b
-      ),
-    [jrv]
-  );
-
   // Casilla con más votos (solo si hay al menos un voto)
   const maximo = Math.max(0, ...CASILLAS.map((c) => Number(jrv[`c${c}`]) || 0));
 
@@ -119,6 +109,10 @@ const JrvCard = ({ jrv, onSaved }) => {
               </span>
             )}
           </div>
+          <div className="jrv-total jrv-sector">
+            <span className="jrv-total-label">Sector</span>
+            <strong>{jrv.sector || "—"}</strong>
+          </div>
         </div>
         <div className="jrv-total">
           <span className="jrv-total-label">Total de votos</span>
@@ -149,7 +143,7 @@ const JrvCard = ({ jrv, onSaved }) => {
         <h3 className="jrv-section-title">Votos por casilla</h3>
         <div className="jrv-legend">
           <span className="jrv-legend-item">
-            <i className="jrv-legend-swatch" /> Número de casilla · de mayor a menor votación
+            <i className="jrv-legend-swatch" /> Número de casilla · en orden del 93 al 115
           </span>
           {editando ? (
             <span className="jrv-legend-item">
@@ -166,7 +160,7 @@ const JrvCard = ({ jrv, onSaved }) => {
       </div>
 
       <div className="jrv-casillas" aria-label="Votos por casilla">
-        {orden.map((c) => {
+        {CASILLAS.map((c) => {
           const votos = jrv[`c${c}`];
           if (!editando) {
             const numero = Number(votos) || 0;
