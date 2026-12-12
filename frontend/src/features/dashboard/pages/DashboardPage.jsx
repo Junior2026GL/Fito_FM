@@ -13,17 +13,8 @@ const StatCard = ({ label, value, color, icon }) => (
   </div>
 );
 
-const IconUsers = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-);
 const IconCheck = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-);
-const IconSlash = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
-);
-const IconShield = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
 );
 const IconMap = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
@@ -86,13 +77,6 @@ export const DashboardPage = () => {
         </div>
       ) : (
         <>
-          <div className="stats-row">
-            <StatCard label="Usuarios registrados" value={summary.usuarios.total} color="#0f172a" icon={<IconUsers />} />
-            <StatCard label="Usuarios activos" value={summary.usuarios.active} color="#15803d" icon={<IconCheck />} />
-            <StatCard label="Usuarios inactivos" value={summary.usuarios.inactive} color="#64748b" icon={<IconSlash />} />
-            <StatCard label="Administradores" value={summary.usuarios.admins} color="#1d4ed8" icon={<IconShield />} />
-          </div>
-
           <div className="stats-row">
             <StatCard label="Municipios" value={summary.electoral.total_municipios} color="#0f172a" icon={<IconHome />} />
             <StatCard label="Centros de votación" value={summary.electoral.total_centros} color="#1d4ed8" icon={<IconMap />} />
