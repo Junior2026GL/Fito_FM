@@ -4368,13 +4368,13 @@ button.dc-crumb:hover {
 }
 
 .dc-num {
-  text-align: right;
+  text-align: center;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .dt-table th.dc-num {
-  text-align: right;
+  text-align: center;
 }
 
 .dc-name {

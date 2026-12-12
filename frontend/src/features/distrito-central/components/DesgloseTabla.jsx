@@ -47,7 +47,7 @@ export const DesgloseTabla = ({ nivel, sector, desglose, cargando, onSeleccionar
           <thead>
             <tr>
               <th>{columna}</th>
-              {nivel === "centro" && <th>Sector</th>}
+              {nivel === "centro" && <th className="dc-num">Sector</th>}
               <th className="dc-num">Carga electoral</th>
               <th className="dc-num">Urnas</th>
               {nivel !== "centro" && <th className="dc-num">Centros</th>}
@@ -76,7 +76,7 @@ export const DesgloseTabla = ({ nivel, sector, desglose, cargando, onSeleccionar
                   onClick={() => onSeleccionar(fila)}
                 >
                   <td className="dc-name">{nombreDe(fila)}</td>
-                  {nivel === "centro" && <td>{sector}</td>}
+                  {nivel === "centro" && <td className="dc-num">{sector}</td>}
                   <td className="dc-num">{formatNumber(fila.carga_electoral)}</td>
                   <td className="dc-num">{formatNumber(fila.jrv)}</td>
                   {nivel !== "centro" && <td className="dc-num">{formatNumber(fila.centros)}</td>}
