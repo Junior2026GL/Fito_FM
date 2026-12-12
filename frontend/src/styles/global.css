@@ -5676,8 +5676,10 @@ a.dlg-link-btn {
 .dt-compact th,
 .dt-compact td { padding-top: 9px; padding-bottom: 9px; }
 
-.dt-compact th:not(:nth-child(5)),
-.dt-compact td:not(:nth-child(5)):not([colspan]) { width: 1%; padding-right: 44px; white-space: nowrap; }
+/* La última columna (IP) absorbe el ancho sobrante: no quedan huecos entre columnas */
+.dt-compact th:not(:last-child),
+.dt-compact td:not(:last-child):not([colspan]) { width: 1%; padding-right: 44px; white-space: nowrap; }
+
+.dt-compact td.dt-details { min-width: 260px; white-space: normal; }
 
 .dt-compact .dt-date { flex-direction: row; align-items: center; gap: 10px; }
-.dt-compact .dt-details { max-width: none; }
