@@ -1,11 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../features/auth/context/AuthContext.jsx";
-import { hasModuleAccess } from "../config/modules.js";
+import { menuDe } from "../config/menu.js";
 import { IconLogout, IconKey, IconChevronDown, IconMenu, IconShield } from "../components/icons.jsx";
-import {
-  MenuInicio, MenuDashboard, MenuDiputados, MenuDistrito, MenuUrna, MenuAuditoria, MenuUsuarios
-} from "../components/menuIcons.jsx";
 import { ChangePasswordModal } from "../components/ChangePasswordModal.jsx";
 import { TwoFactorModal } from "../features/auth/components/TwoFactorModal.jsx";
 import { ErrorBoundary } from "../components/ErrorBoundary.jsx";
@@ -20,32 +17,6 @@ const PAGE_TITLES = {
   "/auditoria": "Auditoría",
   "/usuarios": "Usuarios"
 };
-
-// Menú lateral agrupado; cada opción se muestra solo si el usuario tiene acceso
-const MENU = [
-  {
-    titulo: "General",
-    opciones: [
-      { to: "/", texto: "Inicio", icono: MenuInicio, end: true },
-      { to: "/dashboard", texto: "Dashboard", icono: MenuDashboard, modulo: "dashboard" }
-    ]
-  },
-  {
-    titulo: "Elecciones",
-    opciones: [
-      { to: "/diputados", texto: "Diputados Elecciones Generales 2025", icono: MenuDiputados, modulo: "diputados" },
-      { to: "/distrito-central", texto: "Distrito Central", icono: MenuDistrito, modulo: "distrito_central" },
-      { to: "/jrv", texto: "Editar JRV", icono: MenuUrna, modulo: "jrv" }
-    ]
-  },
-  {
-    titulo: "Administración",
-    opciones: [
-      { to: "/auditoria", texto: "Auditoría", icono: MenuAuditoria, modulo: "auditoria" },
-      { to: "/usuarios", texto: "Usuarios", icono: MenuUsuarios, soloAdmin: true }
-    ]
-  }
-];
 
 export const MainLayout = () => {
   const { user, logout } = useAuth();
@@ -109,13 +80,7 @@ export const MainLayout = () => {
         .toUpperCase()
     : "?";
 
-  const grupos = MENU.map((grupo) => ({
-    ...grupo,
-    opciones: grupo.opciones.filter((o) => {
-      if (o.soloAdmin) return user?.role === "admin";
-      return !o.modulo || hasModuleAccess(user, o.modulo);
-    })
-  })).filter((grupo) => grupo.opciones.length > 0);
+  const grupos = menuDe(user);
 
   return (
     <div className="app-shell">
