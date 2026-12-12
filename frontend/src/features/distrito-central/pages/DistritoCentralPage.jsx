@@ -233,6 +233,7 @@ export const DistritoCentralPage = () => {
               {nivelActual !== "urna" && nivelActual !== "sector" && (
                 <DesgloseTabla
                   nivel={nivelActual}
+                  sector={sector}
                   desglose={resumen?.desglose}
                   cargando={cargando}
                   onSeleccionar={bajarNivel}

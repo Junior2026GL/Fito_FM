@@ -4373,6 +4373,10 @@ button.dc-crumb:hover {
   white-space: nowrap;
 }
 
+.dt-table th.dc-num {
+  text-align: right;
+}
+
 .dc-name {
   font-weight: 600;
   color: #0f172a;

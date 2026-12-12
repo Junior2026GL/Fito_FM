@@ -7,7 +7,7 @@ const TITULOS = {
   centro: { titulo: "Resumen por centro de votación", columna: "Sector electoral - Centro", ayuda: "Haz clic en un centro para ver sus urnas" }
 };
 
-const SKELETON_COLUMNS = [220, 80, 80, 110, 140];
+const SKELETON_COLUMNS = [220, 50, 80, 80, 110, 140];
 
 const Lider = ({ lider }) =>
   lider ? (
@@ -19,7 +19,7 @@ const Lider = ({ lider }) =>
   );
 
 /** Tabla del siguiente nivel: ciudades → sectores → centros. Al hacer clic en una fila se baja de nivel. */
-export const DesgloseTabla = ({ nivel, desglose, cargando, onSeleccionar }) => {
+export const DesgloseTabla = ({ nivel, sector, desglose, cargando, onSeleccionar }) => {
   const { titulo, columna, ayuda } = TITULOS[nivel];
 
   // Mientras llega la respuesta nueva no se mezclan filas de otro nivel
@@ -47,6 +47,7 @@ export const DesgloseTabla = ({ nivel, desglose, cargando, onSeleccionar }) => {
           <thead>
             <tr>
               <th>{columna}</th>
+              {nivel === "centro" && <th>Sector</th>}
               <th className="dc-num">Carga electoral</th>
               <th className="dc-num">Urnas</th>
               {nivel !== "centro" && <th className="dc-num">Centros</th>}
@@ -75,6 +76,7 @@ export const DesgloseTabla = ({ nivel, desglose, cargando, onSeleccionar }) => {
                   onClick={() => onSeleccionar(fila)}
                 >
                   <td className="dc-name">{nombreDe(fila)}</td>
+                  {nivel === "centro" && <td>{sector}</td>}
                   <td className="dc-num">{formatNumber(fila.carga_electoral)}</td>
                   <td className="dc-num">{formatNumber(fila.jrv)}</td>
                   {nivel !== "centro" && <td className="dc-num">{formatNumber(fila.centros)}</td>}
