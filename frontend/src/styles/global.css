@@ -4868,64 +4868,35 @@ button.dc-crumb:hover {
 
 /* ── Banner con el buscador ── */
 .jrv-hero {
-  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px 32px;
-  padding: 26px 30px;
-  margin-bottom: 20px;
-  overflow: hidden;
+  gap: 16px 32px;
+  padding: 18px 24px;
+  margin-bottom: 16px;
   color: #ffffff;
   background: linear-gradient(120deg, #0b1f4d 0%, #123a8f 100%);
-  border-radius: 22px;
-  box-shadow: 0 12px 32px rgba(11, 31, 77, 0.24);
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(11, 31, 77, 0.18);
 }
 
-/* Círculos decorativos */
-.jrv-hero::before,
-.jrv-hero::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.jrv-hero::before {
-  top: -90px;
-  right: -60px;
-  width: 280px;
-  height: 280px;
-  background: radial-gradient(circle, rgba(255, 210, 74, 0.28) 0%, rgba(255, 210, 74, 0) 70%);
-}
-
-.jrv-hero::after {
-  bottom: -120px;
-  left: 32%;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
-}
-
-.jrv-hero > * { position: relative; z-index: 1; }
-
-.jrv-hero-text { display: flex; align-items: center; gap: 16px; }
+.jrv-hero-text { display: flex; align-items: center; gap: 14px; }
 
 .jrv-hero-icon {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
 }
 
-.jrv-hero-icon svg { width: 24px; height: 24px; }
-.jrv-hero-title { margin: 0; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.01em; }
-.jrv-hero-sub { margin: 3px 0 0; font-size: 0.9rem; color: rgba(255, 255, 255, 0.72); }
+.jrv-hero-icon svg { width: 20px; height: 20px; }
+.jrv-hero-title { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; }
+.jrv-hero-sub { margin: 2px 0 0; font-size: 0.85rem; color: rgba(255, 255, 255, 0.72); }
 
 .jrv-search { display: flex; gap: 10px; }
 
@@ -4954,11 +4925,11 @@ button.dc-crumb:hover {
 .jrv-search-field input {
   flex: 1;
   min-width: 0;
-  height: 56px;
+  height: 44px;
   border: none;
   outline: none;
   background: transparent;
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: #0f172a;
@@ -5025,9 +4996,9 @@ button.dc-crumb:hover {
 .jrv-card {
   padding: 24px;
   background: #ffffff;
-  border: 1.5px solid #e4e8f0;
-  border-radius: 22px;
-  box-shadow: 0 4px 18px rgba(20, 32, 58, 0.06);
+  border: 1px solid #e4e8f0;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(20, 32, 58, 0.06);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
@@ -5044,24 +5015,21 @@ button.dc-crumb:hover {
   margin-bottom: 20px;
 }
 
-.jrv-card-title {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 16px;
-  min-width: 260px;
-}
+.jrv-head-info { flex: 1; min-width: 220px; }
+.jrv-centro { margin: 6px 0 0; font-size: 1.35rem; font-weight: 800; line-height: 1.25; color: #0f172a; overflow-wrap: anywhere; }
+.jrv-centro-label { margin: 2px 0 0; font-size: 0.8rem; color: #64748b; }
 
 /* Bloque con el número de urna */
 .jrv-urna-block {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 9px 20px 10px;
+  justify-content: center;
+  min-width: 112px;
+  padding: 12px 20px;
   color: #ffffff;
   background: linear-gradient(135deg, #0b1f4d 0%, #1a3a8a 100%);
-  border-radius: 16px;
-  box-shadow: 0 6px 16px rgba(11, 31, 77, 0.28);
+  border-radius: 14px;
 }
 
 .jrv-urna-block span { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.16em; color: #ffd24a; }
@@ -5090,32 +5058,16 @@ button.dc-crumb:hover {
   border-radius: 50%;
 }
 
-/* Total de votos */
-.jrv-total {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  padding: 8px 18px;
-  background: linear-gradient(120deg, #f4f7fd 0%, #eaf0fc 100%);
-  border: 1px solid #d9e3f7;
-  border-radius: 14px;
-}
-
-.jrv-total-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #6b82b3; }
-.jrv-total strong { font-size: 1.7rem; font-weight: 800; line-height: 1.1; color: #0b1f4d; }
-
-.jrv-sector {
-  align-items: center;
-  min-width: 140px;
-  margin: 0 auto;
-}
-
-/* Datos de ubicación */
+/* Ficha: datos de la JRV en una franja con divisores */
 .jrv-datos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 12px;
-  margin-bottom: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1px;
+  margin: 0 0 24px;
+  overflow: hidden;
+  background: #e4e8f0;
+  border: 1px solid #e4e8f0;
+  border-radius: 14px;
 }
 
 .jrv-dato {
@@ -5123,26 +5075,29 @@ button.dc-crumb:hover {
   align-items: center;
   gap: 12px;
   min-width: 0;
-  padding: 12px 14px;
+  padding: 14px 16px;
   background: #f8fafc;
-  border: 1px solid #eef1f6;
-  border-radius: 14px;
 }
 
 .jrv-dato-icon {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
   color: #123a8f;
   background: #e6edfb;
-  border-radius: 12px;
+  border-radius: 10px;
 }
 
 .jrv-dato-icon svg { width: 18px; height: 18px; }
-.jrv-dato-label { display: block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; }
-.jrv-dato-value { display: block; font-size: 0.92rem; font-weight: 700; color: #0f172a; overflow-wrap: anywhere; }
+.jrv-dato-body { min-width: 0; }
+.jrv-dato-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #64748b; }
+.jrv-dato-value { margin: 1px 0 0; font-size: 0.98rem; font-weight: 700; color: #0f172a; overflow-wrap: anywhere; }
+
+.jrv-dato.is-total { background: #eaf0fc; }
+.jrv-dato.is-total .jrv-dato-icon { color: #ffffff; background: #123a8f; }
+.jrv-dato.is-total .jrv-dato-value { font-size: 1.5rem; font-weight: 800; line-height: 1.15; color: #0b1f4d; }
 
 /* Encabezado de la sección de votos */
 .jrv-section-head {
@@ -5187,7 +5142,7 @@ button.dc-crumb:hover {
   text-align: center;
   background: #eef3fd;
   border: 1.5px solid #c7d7f5;
-  border-radius: 14px;
+  border-radius: 10px;
   transition: transform 0.15s, box-shadow 0.15s;
 }
 
@@ -5201,7 +5156,13 @@ button.dc-crumb:hover {
   background: linear-gradient(135deg, #0b1f4d 0%, #1a3a8a 100%);
 }
 
-.jrv-casilla strong { padding: 10px 0 12px; font-size: clamp(0.95rem, 1.1vw, 1.3rem); font-weight: 800; color: #0b1f4d; }
+.jrv-casilla strong { padding: 10px 0 8px; font-size: clamp(0.95rem, 1.1vw, 1.3rem); font-weight: 800; color: #0b1f4d; }
+
+/* Barra: votos de la casilla comparados con la más votada */
+.jrv-casilla-bar { display: block; height: 4px; margin: 0 6px 8px; overflow: hidden; background: #d5e0f6; border-radius: 999px; }
+.jrv-casilla-bar i { display: block; height: 100%; background: #1a3a8a; border-radius: inherit; }
+.jrv-casilla.is-leader .jrv-casilla-bar { background: #fde7b8; }
+.jrv-casilla.is-leader .jrv-casilla-bar i { background: #f59e0b; }
 
 .jrv-casilla.is-empty { background: #f8fafc; border-color: #e2e8f0; }
 .jrv-casilla.is-empty strong { color: #94a3b8; }
@@ -5274,7 +5235,6 @@ button.dc-crumb:hover {
   .jrv-search { width: 100%; }
   .jrv-search-field { flex: 1 1 auto; }
   .jrv-card { padding: 18px; }
-  .jrv-total { align-items: flex-start; }
 }
 
 /* ============================================================

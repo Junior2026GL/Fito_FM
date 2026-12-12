@@ -18,12 +18,12 @@ const CASILLAS = Array.from({ length: 23 }, (_, i) => 93 + i);
 
 const aTexto = (valor) => (valor == null ? "" : String(valor));
 
-const Dato = ({ icon: Icon, label, value }) => (
-  <div className="jrv-dato">
+const Dato = ({ icon: Icon, label, value, destacado }) => (
+  <div className={`jrv-dato${destacado ? " is-total" : ""}`}>
     <span className="jrv-dato-icon"><Icon /></span>
-    <div>
-      <span className="jrv-dato-label">{label}</span>
-      <span className="jrv-dato-value">{value || "—"}</span>
+    <div className="jrv-dato-body">
+      <dt className="jrv-dato-label">{label}</dt>
+      <dd className="jrv-dato-value">{value || "—"}</dd>
     </div>
   </div>
 );
@@ -96,11 +96,11 @@ const JrvCard = ({ jrv, onSaved }) => {
   return (
     <article className={`jrv-card${editando ? " is-editing" : ""}`}>
       <header className="jrv-card-head">
-        <div className="jrv-card-title">
-          <div className="jrv-urna-block">
-            <span>URNA</span>
-            <strong>{jrv.urna}</strong>
-          </div>
+        <div className="jrv-urna-block">
+          <span>URNA</span>
+          <strong>{jrv.urna}</strong>
+        </div>
+        <div className="jrv-head-info">
           <div className="jrv-chips">
             <span className="jrv-chip">{jrv.municipio}</span>
             {editando && (
@@ -109,14 +109,8 @@ const JrvCard = ({ jrv, onSaved }) => {
               </span>
             )}
           </div>
-          <div className="jrv-total jrv-sector">
-            <span className="jrv-total-label">Sector</span>
-            <strong>{jrv.sector || "—"}</strong>
-          </div>
-        </div>
-        <div className="jrv-total">
-          <span className="jrv-total-label">Total de votos</span>
-          <strong>{formatNumber(total)}</strong>
+          <h2 className="jrv-centro">{jrv.centro || "—"}</h2>
+          <p className="jrv-centro-label">Centro de votación</p>
         </div>
         {!editando && (
           <button type="button" className="dlg-btn dlg-btn-primary" onClick={empezar}>
@@ -125,12 +119,13 @@ const JrvCard = ({ jrv, onSaved }) => {
         )}
       </header>
 
-      <div className="jrv-datos">
+      <dl className="jrv-datos">
         <Dato icon={IconCity} label="Ciudad" value={jrv.ciudad} />
         <Dato icon={IconMapPin} label="Sector electoral" value={jrv.sector_electoral} />
-        <Dato icon={IconGrid} label="Centro de votación" value={jrv.centro} />
+        <Dato icon={IconGrid} label="Sector" value={jrv.sector} />
         <Dato icon={IconList} label="Categoría" value={jrv.categoria} />
-      </div>
+        <Dato icon={IconCheck} label="Total de votos" value={formatNumber(total)} destacado />
+      </dl>
 
       {error && (
         <div className="alert alert-error">
@@ -169,6 +164,9 @@ const JrvCard = ({ jrv, onSaved }) => {
               <div key={c} className={`jrv-casilla${clase}`}>
                 <span>{c}</span>
                 <strong>{votos == null ? "—" : formatNumber(votos)}</strong>
+                <em className="jrv-casilla-bar" aria-hidden="true">
+                  <i style={{ width: `${maximo ? (numero / maximo) * 100 : 0}%` }} />
+                </em>
               </div>
             );
           }
