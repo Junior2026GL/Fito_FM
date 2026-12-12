@@ -202,7 +202,7 @@ export const AuditoriaPage = () => {
       ) : (
         <div className="dt-card">
           <div className="dt-table-scroll">
-            <table className="dt-table">
+            <table className="dt-table dt-compact">
               <thead>
                 <tr>
                   <th>Fecha</th>

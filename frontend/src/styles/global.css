@@ -5671,3 +5671,13 @@ a.dlg-link-btn {
 @media (max-width: 768px) {
   .jrv-casillas > .jrv-casilla { min-width: 62px; }
 }
+
+/* ── Auditoría compacta: columnas a la medida de su contenido y filas más bajas ── */
+.dt-compact th,
+.dt-compact td { padding-top: 9px; padding-bottom: 9px; }
+
+.dt-compact th:not(:nth-child(5)),
+.dt-compact td:not(:nth-child(5)):not([colspan]) { width: 1%; padding-right: 44px; white-space: nowrap; }
+
+.dt-compact .dt-date { flex-direction: row; align-items: center; gap: 10px; }
+.dt-compact .dt-details { max-width: none; }
