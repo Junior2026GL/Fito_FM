@@ -27,6 +27,9 @@ export const DesgloseTabla = ({ nivel, desglose, cargando, onSeleccionar }) => {
 
   const nombreDe = (fila) => (nivel === "ciudad" ? formatCiudad(fila.nombre) : fila.nombre);
 
+  // De mayor a menor carga electoral
+  const filas = listo ? [...desglose.filas].sort((a, b) => b.carga_electoral - a.carga_electoral) : [];
+
   return (
     <section className="dc-section">
       <div className="dc-section-header">
@@ -44,9 +47,9 @@ export const DesgloseTabla = ({ nivel, desglose, cargando, onSeleccionar }) => {
           <thead>
             <tr>
               <th>{columna}</th>
+              <th className="dc-num">Carga electoral</th>
               <th className="dc-num">Urnas</th>
               {nivel !== "centro" && <th className="dc-num">Centros</th>}
-              <th className="dc-num">Carga electoral</th>
               <th>Casilla líder</th>
               <th aria-label="Ver detalle" />
             </tr>
@@ -60,21 +63,21 @@ export const DesgloseTabla = ({ nivel, desglose, cargando, onSeleccionar }) => {
                   ))}
                 </tr>
               ))
-            ) : desglose.filas.length === 0 ? (
+            ) : filas.length === 0 ? (
               <tr>
                 <td colSpan={6} className="dc-empty-cell">No hay datos para esta selección.</td>
               </tr>
             ) : (
-              desglose.filas.map((fila, index) => (
+              filas.map((fila, index) => (
                 <tr
                   key={`${fila.nombre}-${index}`}
                   className="dt-row-link"
                   onClick={() => onSeleccionar(fila)}
                 >
                   <td className="dc-name">{nombreDe(fila)}</td>
+                  <td className="dc-num">{formatNumber(fila.carga_electoral)}</td>
                   <td className="dc-num">{formatNumber(fila.jrv)}</td>
                   {nivel !== "centro" && <td className="dc-num">{formatNumber(fila.centros)}</td>}
-                  <td className="dc-num">{formatNumber(fila.carga_electoral)}</td>
                   <td><Lider lider={fila.lider} /></td>
                   <td className="dc-go"><IconChevronRight /></td>
                 </tr>
