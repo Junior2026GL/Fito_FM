@@ -5672,8 +5672,8 @@ a.dlg-link-btn {
   .jrv-casillas > .jrv-casilla { min-width: 62px; }
 }
 
-/* ── Auditoría: página más angosta y centrada, con filas bajas ── */
-.audit-page { max-width: 1150px; margin: 0 auto; }
+/* ── Auditoría: página angosta, alineada a la izquierda, con filas bajas ── */
+.audit-page { max-width: 1150px; }
 
 .dt-compact th,
 .dt-compact td { padding-top: 9px; padding-bottom: 9px; }
