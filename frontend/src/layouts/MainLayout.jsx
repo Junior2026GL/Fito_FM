@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../features/auth/context/AuthContext.jsx";
 import { hasModuleAccess } from "../config/modules.js";
+import { IconLogout, IconKey, IconChevronDown, IconMenu, IconShield } from "../components/icons.jsx";
 import {
-  IconHome, IconUsers, IconMap, IconDashboard, IconAuditoria, IconLogout,
-  IconKey, IconChevronDown, IconMenu, IconCity, IconEdit, IconShield
-} from "../components/icons.jsx";
+  MenuInicio, MenuDashboard, MenuDiputados, MenuDistrito, MenuUrna, MenuAuditoria, MenuUsuarios
+} from "../components/menuIcons.jsx";
 import { ChangePasswordModal } from "../components/ChangePasswordModal.jsx";
 import { TwoFactorModal } from "../features/auth/components/TwoFactorModal.jsx";
 import { ErrorBoundary } from "../components/ErrorBoundary.jsx";
@@ -26,23 +26,23 @@ const MENU = [
   {
     titulo: "General",
     opciones: [
-      { to: "/", texto: "Inicio", icono: IconHome, end: true },
-      { to: "/dashboard", texto: "Dashboard", icono: IconDashboard, modulo: "dashboard" }
+      { to: "/", texto: "Inicio", icono: MenuInicio, end: true },
+      { to: "/dashboard", texto: "Dashboard", icono: MenuDashboard, modulo: "dashboard" }
     ]
   },
   {
     titulo: "Elecciones",
     opciones: [
-      { to: "/diputados", texto: "Diputados Elecciones Generales 2025", icono: IconMap, modulo: "diputados" },
-      { to: "/distrito-central", texto: "Distrito Central", icono: IconCity, modulo: "distrito_central" },
-      { to: "/jrv", texto: "Editar JRV", icono: IconEdit, modulo: "jrv" }
+      { to: "/diputados", texto: "Diputados Elecciones Generales 2025", icono: MenuDiputados, modulo: "diputados" },
+      { to: "/distrito-central", texto: "Distrito Central", icono: MenuDistrito, modulo: "distrito_central" },
+      { to: "/jrv", texto: "Editar JRV", icono: MenuUrna, modulo: "jrv" }
     ]
   },
   {
     titulo: "Administración",
     opciones: [
-      { to: "/auditoria", texto: "Auditoría", icono: IconAuditoria, modulo: "auditoria" },
-      { to: "/usuarios", texto: "Usuarios", icono: IconUsers, soloAdmin: true }
+      { to: "/auditoria", texto: "Auditoría", icono: MenuAuditoria, modulo: "auditoria" },
+      { to: "/usuarios", texto: "Usuarios", icono: MenuUsuarios, soloAdmin: true }
     ]
   }
 ];
